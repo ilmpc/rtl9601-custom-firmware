@@ -25,7 +25,7 @@ Note: device nodes need root to extract; they are recreated at pack time anyway.
   rootfs-stock/       extracted stock squashfs
   build/bin/busybox   static lexra busybox
   build/dev.pf        device node table for mksquashfs -pf
-  build/snpage/sn.asp the serial-number page
+  web/sn.asp            the serial-number page
 ```
 
 What the script does:
