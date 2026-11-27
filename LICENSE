@@ -1,0 +1,34 @@
+MIT License
+
+Copyright (c) 2026
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Notes on third-party components:
+
+* bin/busybox-lexra-1.31.1 is a build of busybox 1.31.1 (GPLv2), unmodified
+  upstream sources: https://busybox.net/downloads/busybox-1.31.1.tar.bz2
+  Build config: build/busybox-1.31.1.config. Toolchain instructions:
+  docs/toolchain.md.
+* dumps/ contains vendor firmware images as shipped on the device, included
+  for interoperability, research and backup purposes. They are NOT MIT-licensed;
+  the kernel portion is GPLv2, the userspace is mostly proprietary Realtek/
+  vendor code.

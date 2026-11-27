@@ -1,0 +1,8 @@
+#!/bin/sh
+ONT="${ONT:-192.168.1.1}"
+RELAY="${RELAY:-192.168.7.5}"
+export ONT RELAY
+
+# Interactive telnet to GP601R-V2 (passwordless root shell) via the relay host.
+# Usage: ./ont-telnet
+exec ssh -t -o BatchMode=yes "root@$RELAY" "nc $ONT 23"

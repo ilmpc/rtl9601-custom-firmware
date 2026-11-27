@@ -1,0 +1,9 @@
+#!/bin/sh
+ONT="${ONT:-192.168.1.1}"
+RELAY="${RELAY:-192.168.7.5}"
+export ONT RELAY
+
+# Run commands on GP601R-V2 over telnet (via the relay host). Usage: ./ont-cmd 'cmd1; cmd2' [timeout]
+CMDS="$1"
+WAIT="${2:-4}"
+ssh -o BatchMode=yes root@$RELAY "(echo \"$CMDS\"; echo exit; sleep $WAIT) | nc $ONT 23" 2>/dev/null | LC_ALL=C tr -d '\r'

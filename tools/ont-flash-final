@@ -1,0 +1,23 @@
+#!/bin/sh
+ONT="${ONT:-192.168.1.1}"
+RELAY="${RELAY:-192.168.7.5}"
+export ONT RELAY
+
+# Flash rootfs to inactive bank via reverse-push nc (no firewall deps, no ssh on ONT).
+# Usage: ./ont-flash-final <image> <mtdnum>   — run from Mac, image pushed relay->ONT.
+# After verify, manually: nv setenv sw_tryactive <bank> ; reboot ; verify ; nv setenv sw_commit <bank>
+set -e
+IMG="$1"; MTD="${2:-5}"
+[ -f "$IMG" ] || { echo "usage: $0 <image> <mtdnum>"; exit 1; }
+echo "[1] copy image to the relay"
+scp -o BatchMode=yes "$IMG" root@$RELAY:/tmp/fwimg.bin >/dev/null 2>&1
+echo "[2] erase /dev/mtd$MTD on ONT (~50s)"
+ssh -o BatchMode=yes root@$RELAY "(echo 'flash_eraseall /dev/mtd$MTD && echo ERASED'; echo exit; sleep 70) | nc $ONT 23" 2>/dev/null | LC_ALL=C tr -d '\r' | grep -aERASED | head -1
+echo "[3] start nc listener on ONT (foreground keeps session) + push from the relay"
+ssh -o BatchMode=yes root@$RELAY "(echo '/opt/bb/bin/busybox nc -l -p 18081 > /dev/mtd$MTD'; sleep 200) | nc $ONT 23 >/dev/null 2>&1" &
+sleep 3
+ssh -o BatchMode=yes "root@$RELAY" "nc $ONT 18081 </tmp/fwimg.bin; echo push-rc=\$?"
+echo "[4] waiting 100s for flash write settling"
+sleep 100
+echo "[5] verify (compare with padded-md5):"
+ssh -o BatchMode=yes root@$RELAY "(echo 'md5sum /dev/mtdblock$MTD'; echo exit; sleep 3) | nc $ONT 23" 2>/dev/null | LC_ALL=C tr -d '\r' | grep -aE '^[0-9a-f]{32}' | head -1
